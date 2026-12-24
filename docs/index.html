@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models</title>
+  <meta name="description" content="Can an LLM’s weight-editing program transfer across robot tasks? Compare X-VLA rollouts, explore five visual changes, and see which skills survive an edit.">
+  <meta name="author" content="Hankyeol Kim, Jinwoo Park, Woojun Lee, Jaeik Park, Pilsung Kang">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models">
+  <meta property="og:description" content="What transfers across robot tasks when an LLM edits a policy? Explore matched robot trials and the trade-off between recovery and retention.">
+  <meta property="og:image" content="https://dsba-lab.github.io/WSP4VLA/assets/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WSP4VLA, a study of weight editing for robot policies at DSBA Lab, Seoul National University">
+  <meta property="og:url" content="https://dsba-lab.github.io/WSP4VLA/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://dsba-lab.github.io/WSP4VLA/">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <link rel="preload" href="assets/fonts/wsp.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="measurements.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#demo">Skip to experiment</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="quotes" viewBox="0 0 24 24"><path d="M10 6H3v7h5q0 4-4 5m6-12v7q0 5-5 6M21 6h-7v7h5q0 4-4 5m6-12v7q0 5-5 6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h1"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+  <symbol id="repo" viewBox="0 0 24 24"><path d="M20 3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h2M3 18a3 3 0 0 1 3-3h14V3m-9 12v7l2.5-1.7L16 22v-7m2 6h2m-1-6v6M7 7h.01M7 10h.01"/></symbol>
+</svg>
+<nav aria-label="Project" class="mast">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="favicon.svg" width="32" height="32" alt="">WSP4VLA</a>
+    <button type="button" id="menu" aria-controls="links" aria-expanded="false" aria-label="Navigation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div id="links">
+      <a href="#demo">Robot demo</a><a href="#abstract">Abstract</a><a href="#method">Method</a>
+      <a href="#results">Results</a><a href="#retention">Retention</a><a href="#citation">Citation</a>
+    </div>
+  </div>
+</nav>
+<header class="hero">
+  <canvas id="weights" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="venue">Preprint</div>
+    <h1><span><b>WSP4VLA:</b> Cross-Task Generalization</span>
+      <span>in Weight Space Programming</span>
+      <span>for Vision-Language-Action Models</span></h1>
+    <p class="authors"><span>Hankyeol Kim</span><span>Jinwoo Park</span><span>Woojun Lee</span><span>Jaeik Park</span><span>Pilsung Kang<sup>†</sup></span></p>
+    <p class="affiliation"><a href="https://dsba.snu.ac.kr/"><img src="assets/dsba.svg" alt="" width="21" height="21">DSBA Lab</a><span>Seoul National University</span></p>
+    <p class="note credits">† Corresponding author</p>
+    <div class="resources">
+      <a class="btn primary" href="#demo"><svg aria-hidden="true"><use href="#play"/></svg>Robot demo</a>
+      <a class="btn" href="https://github.com/DSBA-Lab/WSP4VLA"><svg aria-hidden="true"><use href="#repo"/></svg>GitHub</a>
+      <a class="btn" href="#citation"><svg aria-hidden="true"><use href="#quotes"/></svg>BibTeX</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="tldr"><strong>TL;DR</strong> One LLM-written editing rule transfers across robot tasks. With a shared weight update for each visual change, <b>success on new tasks rises in 7 of 8 settings</b>. In three of those seven, success on clean images falls.</p>
+  <section id="demo" aria-labelledby="demo-title">
+    <div class="row">
+      <h2 id="demo-title">A shared edit in action</h2>
+      <div class="seg" role="group" aria-label="Scene input to X-VLA" id="mode">
+        <button type="button" value="blur" aria-pressed="true">Blurred</button><button type="button" value="clean" aria-pressed="false">Clean</button>
+      </div>
+    </div>
+    <p class="instruction"><span>X-VLA &nbsp;·&nbsp; LIBERO-90</span> Pick up the book and place it in the back compartment of the caddy.</p>
+    <div id="film" aria-label="Matched snapshots of the two robot policies">
+      <noscript>Enable JavaScript for playback. These two views show the original and edited policies at step 90 under blur.
+        <img src="assets/trial/blur-base-90.png" width="200" alt="Original policy at step 90"><img src="assets/trial/blur-edit-90.png" width="200" alt="Edited policy at step 90">
+      </noscript>
+    </div>
+    <div class="row under">
+      <p class="note" id="demo-note" aria-live="polite"></p>
+      <button type="button" class="action" id="open-player"><svg aria-hidden="true"><use href="#play"/></svg>Replay side by side</button>
+    </div>
+    <details><summary>About this trial</summary>
+      <p>We selected this example to illustrate both recovery and retention. The edit uses images from 32 other tasks, including two that put the book in different slots in the same scene. The back compartment task contributes no images. It is one of 16 test tasks.</p>
+      <div class="examples">
+        <figure><img loading="lazy" width="256" height="256" src="assets/views/book-left.png" alt="Book in the left compartment from the robot’s perspective"><figcaption><span>Left slot</span>Calibration</figcaption></figure>
+        <figure><img loading="lazy" width="256" height="256" src="assets/views/book-right.png" alt="Book in the right compartment from the robot’s perspective"><figcaption><span>Right slot</span>Calibration</figcaption></figure>
+        <figure><img loading="lazy" width="256" height="256" src="assets/trial/blur-edit-123.png" alt="Book in the back compartment"><figcaption><span>Back slot</span>Test</figcaption></figure>
+      </div>
+      <p>Left and right follow the task instructions. The camera faces the robot, so they appear reversed.</p>
+      <p>All four runs start from the same state with the same policy noise seed. The robot sees either clear or blurred scene images. The wrist camera stays unchanged. These snapshots show the simulator’s clear view so you can compare the motions. The replay also shows the first image the policy receives. The final column shows each trial at completion or at the 400-step limit.</p>
+    </details>
+  </section>
+  <section id="abstract" class="reading" aria-labelledby="abstract-title">
+    <h2 id="abstract-title">Abstract</h2>
+    <p>In Weight Space Programming, a large language model writes a program that computes a weight update. To assess the potential of this approach for efficient and stable robot learning, we test how well edits transfer across tasks and which skills the robot retains. We study a program that edits one visual projection in a vision-language-action policy. It uses the projection’s original output on a clean image as the target for a perturbed image of the same state. Our experiments with SmolVLA and X-VLA on LIBERO and Meta-World distinguish reuse of the editing rule from reuse of the update itself.</p>
+    <p>Under camera rotation, SmolVLA succeeds in 59.6% of trials before editing and 58.0% with an update from other tasks. Running the same program on each task’s images raises success to 77.7%. With one joint edit per visual change, success rises in seven of eight settings on tasks that supply no calibration images. In three of those seven, success falls on clean images. Under blur, however, one X-VLA edit restores 21 of 32 lost successes and retains all 32 successes on clean images. A shared update can thus reduce the need for task-specific observations, but its value depends on which skills the robot retains.</p>
+  </section>
+  <section id="method" aria-labelledby="method-title">
+    <h2 id="method-title">Editing a visual projection</h2>
+    <p class="intro">In Weight Space Programming, an LLM writes the code that computes a weight update. We study a program that GPT-6.3-Astra writes for SmolVLA and apply its rule to X-VLA. The program changes one matrix that maps image features into tokens for the policy. All other weights stay fixed.</p>
+    <div class="seg choices" id="perturb" role="group" aria-label="Visual change">
+      <button type="button" value="rotation" aria-pressed="true">Camera rotation</button>
+      <button type="button" value="blur" aria-pressed="false">Blur</button>
+      <button type="button" value="shadow" aria-pressed="false">Shadow</button>
+      <button type="button" value="occlusion" aria-pressed="false">Occlusion</button>
+      <button type="button" value="translation" aria-pressed="false">Translation</button>
+    </div>
+    <div class="method-demo">
+      <div class="pair">
+        <figure><img id="clean" src="assets/views/drawer-0-original.png" alt="Clean scene with a bowl and an open drawer" width="256" height="256" loading="lazy"><figcaption>Clean image</figcaption></figure>
+        <figure><img id="changed" src="assets/views/drawer-0-rotated.png" alt="The same state after rotating the camera" width="256" height="256" loading="lazy"><figcaption id="change-title">Rotated camera</figcaption></figure>
+      </div>
+      <div class="explain">
+        <p class="overline" id="benchmark"></p>
+        <h3 id="change-heading"></h3>
+        <p id="change-note" aria-live="polite"></p>
+        <p>Both images show the <b>same physical state</b>. The original projection’s response to the clean image gives a target for the changed image, without an expert action label.</p>
+      </div>
+    </div>
+    <div class="method-steps">
+      <article><h3>Fit the correction</h3><p>Bring the response to each changed image closer to its clean target. Two penalties limit changes to clean responses and discourage large updates.</p></article>
+      <article><h3>Pool across tasks</h3><p>A separate fit gives each task its own update. A joint fit stacks the image pairs from several tasks and solves once for a shared update.</p></article>
+      <article><h3>Deploy one policy</h3><p>Add the update to the original matrix. The robot can now act on a new task without a clean reference image or an LLM at test time.</p></article>
+    </div>
+    <details class="equation">
+      <summary>Inside the editing rule</summary>
+      <p>Let <i>W</i> be the original projection, <i>X</i> the features of the changed images, and <i>Y</i> the corresponding clean outputs. The desired correction is <i>R</i> = <i>Y</i> − <i>XW</i><sup>T</sup>. The program finds the update Δ that minimizes</p>
+      <div class="formula" role="math" aria-label="One over q times the squared Frobenius norm of X delta transpose minus R, plus twice the squared Frobenius norm of K delta transpose, plus lambda times the squared Frobenius norm of delta.">
+        <span>∥XΔ<sup>T</sup> − R∥<sub>F</sub>² / q<small>Correction error</small></span> +
+        <span>2∥KΔ<sup>T</sup>∥<sub>F</sub>²<small>Protection</small></span> +
+        <span>λ∥Δ∥<sub>F</sub>²<small>Update size</small></span>
+      </div>
+      <p><i>K</i> holds features whose outputs should stay close to their original values. The divisor <i>q</i> counts changed versions per clean frame. The coefficient λ controls the penalty on update size. This is a ridge regression with a direct solution. We use the same rule in both policies, computing a new update from each model’s own features and weights.</p>
+    </details>
+  </section>
+  <section id="results" aria-labelledby="results-title">
+    <h2 id="results-title">Transfer across tasks</h2>
+    <div class="result-block">
+      <div class="seg choices" role="group" aria-label="Experiment" id="study">
+        <button type="button" value="transfer" aria-pressed="true">Reusing the program</button>
+        <button type="button" value="joint" aria-pressed="false">Sharing an edit</button>
+        <button type="button" value="new" aria-pressed="false">Testing on new tasks</button>
+      </div>
+      <p class="intro" id="question"></p>
+      <div id="conditions" class="seg" role="group" aria-label="Joint edit experiment" hidden>
+        <button type="button" value="x" aria-pressed="true">X-VLA · LIBERO-90</button>
+        <button type="button" value="s" aria-pressed="false">SmolVLA · Meta-World</button>
+      </div>
+      <div class="row chart-head"><h3 id="chart-title"></h3>
+        <div class="seg" id="metric" role="group" aria-label="Evaluation views">
+          <button type="button" value="changed" aria-pressed="true">Perturbed</button><button type="button" value="clean" aria-pressed="false">Clean</button>
+        </div>
+      </div>
+      <div id="plot"></div>
+      <p class="insight" id="interpret" aria-live="polite"></p>
+      <p class="note" id="setting"></p>
+      <details id="numbers"><summary>View counts and comparison details</summary><div class="scroll" tabindex="0" role="region" aria-label="Success counts by experiment"><table id="counts"></table></div><p id="explain-counts" class="note"></p></details>
+    </div>
+    <noscript>On 960 SmolVLA trials with rotated cameras, the original policy succeeds 572 times. Copying an update from other tasks gives 557 successes. Rerunning the program on each task’s images gives 746 successes.</noscript>
+  </section>
+  <section id="retention" aria-labelledby="retention-title">
+    <div class="row">
+      <h2 id="retention-title">Recovery and retention</h2>
+      <div class="seg" id="case" role="group" aria-label="Retention experiment">
+        <button type="button" value="translation" aria-pressed="true">Translation</button><button type="button" value="blur" aria-pressed="false">Blur</button>
+      </div>
+    </div>
+    <p class="intro">A higher success rate under a visual change can hide losses on clean images. Each column follows one starting state across methods. We run X-VLA twice from that state, once with the original image and once with a visual change. For each method, we count how often the robot succeeds in <b>both</b> runs.</p>
+    <div class="legend"><span class="both">Both</span><span class="clean">Clean only</span><span class="changed">Perturbed only</span><span class="neither">Neither</span></div>
+    <div id="matrix" aria-label="Results for 32 starting states"></div>
+    <label class="probe">Starting state <input id="probe" type="range" min="1" max="32" value="1"><output id="state" for="probe">1 / 32</output></label>
+    <p id="reading" class="note" aria-live="polite"></p>
+    <p id="tradeoff" class="insight"></p>
+    <details><summary>How to read the comparison</summary>
+      <p>These 32 starts come from 16 LIBERO-90 tasks outside calibration. The protected edit limits changes to the visual projection’s response on clean inputs. The unprotected edit removes this penalty. Image correction transforms the pixels and leaves policy weights unchanged.</p>
+      <p>We added the count of paired successes after inspecting the separate success rates. This descriptive comparison illustrates why total success rates can hide losses on individual trials.</p>
+    </details>
+  </section>
+  <section id="citation" aria-labelledby="cite-title">
+    <div class="row"><h2 id="cite-title">Citation</h2>
+      <button id="copy-btn" class="action" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+    </div>
+    <pre id="bib" tabindex="0">@misc{kim2026wsp4vla,
+  title  = {{WSP4VLA}: Cross-Task Generalization in Weight Space Programming
+            for Vision-Language-Action Models},
+  author = {Kim, Hankyeol and Park, Jinwoo and Lee, Woojun and Park, Jaeik and Kang, Pilsung},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://dsba-lab.github.io/WSP4VLA/}
+}</pre>
+    <p class="note">Research code will be released separately in the <a href="https://github.com/DSBA-Lab/WSP4VLA">WSP4VLA repository</a>.</p>
+  </section>
+</main>
+<footer class="row wrap"><span>WSP4VLA &nbsp;·&nbsp; <a href="https://dsba.snu.ac.kr/">DSBA Lab</a> &nbsp;·&nbsp; Seoul National University</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="player" aria-labelledby="player-title">
+  <div class="row">
+    <h2 id="player-title">X-VLA replay</h2>
+    <button type="button" class="icon-btn" id="dismiss" aria-label="Close replay" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="row player-row">
+    <p class="note">Back compartment task · LIBERO-90</p>
+    <div class="seg" id="play-mode" role="group" aria-label="Replay input">
+      <button type="button" value="blur" aria-pressed="true">Blurred</button><button type="button" value="clean" aria-pressed="false">Clean</button>
+    </div>
+  </div>
+  <div class="screens">
+    <figure class="first"><img id="input" alt="Initial input to the visual policy"><figcaption>Initial policy input</figcaption></figure>
+    <figure><img id="original" alt="Simulator view of the original policy"><figcaption>Original policy <span id="base-step"></span></figcaption></figure>
+    <figure><img id="edited" alt="Simulator view of the edited policy"><figcaption>Joint edit <span id="edit-step"></span></figcaption></figure>
+  </div>
+  <div class="player-controls">
+    <button type="button" class="icon-btn" id="start" aria-label="Play"><svg aria-hidden="true"><use href="#play"/></svg></button>
+    <input aria-label="Replay step" type="range" id="time" min="0" max="9" step="1" value="0">
+    <output for="time" id="position"></output>
+  </div>
+  <p class="note">Clear simulator views at 15-step intervals through step 120. The last frame shows each run at its own final step.</p>
+</dialog>
+</body>
+</html>
