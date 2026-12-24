@@ -1,0 +1,68 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 268" fill="none" stroke-linejoin="round">
+  <title>Updating a visual projection</title>
+  <defs>
+    <linearGradient id="glass" x2=".2" y2="1">
+      <stop stop-color="#fcfffd"/><stop offset="1" stop-color="#daf2eb"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#bde7dc"/><stop offset=".5" stop-color="#82c7b9"/><stop offset=".5" stop-color="#54b09d"/><stop offset="1" stop-color="#a3dfd0"/>
+    </linearGradient>
+    <linearGradient id="shadow" x2=".85" y2=".7">
+      <stop stop-color="#deefe9"/><stop offset="1" stop-color="#c5e3dc"/>
+    </linearGradient>
+    <g id="sheet" stroke-width="1.45" stroke="#62a799">
+      <path d="M20 0v7l108 54 108-54V0" fill="url(#edge)"/>
+      <path d="M20 0l108-54L236 0 128 54Z" fill="url(#glass)"/>
+    </g>
+    <rect id="cell" x="1.6" y="1.6" width="20.8" height="20.8" rx="2.2" fill="currentColor"/>
+    <g id="row">
+      <use xlink:href="#cell"/><use xlink:href="#cell" x="24"/><use xlink:href="#cell" x="48"/><use xlink:href="#cell" x="72"/><use xlink:href="#cell" x="96"/>
+    </g>
+    <g id="grid" transform="matrix(.9 .45 -.9 .45 128 -54)">
+      <use xlink:href="#row"/><use xlink:href="#row" y="24"/><use xlink:href="#row" y="48"/><use xlink:href="#row" y="72"/><use xlink:href="#row" y="96"/>
+    </g>
+    <g id="plane">
+      <use xlink:href="#sheet"/>
+      <use xlink:href="#grid" color="#b6e4d9"/>
+    </g>
+  </defs>
+  <style>
+    :root:target * {animation:none!important}
+    @media (prefers-reduced-motion:no-preference) {
+      #insert {animation:seat 1.6s cubic-bezier(.36,0,.14,1) both}
+      #patch {animation:apply 2.1s ease both}
+      @keyframes seat {0%,12%{transform:translateY(-36px)} 80%,100%{transform:translateY(0)}}
+      @keyframes apply {0%,30%{opacity:.07} 64%{opacity:1} 100%{opacity:.85}}
+    }
+  </style>
+  <path d="m14 174 114 57 114-57-114-57z" fill="url(#shadow)" opacity=".52"/>
+  <path d="M20 91v101m216-101v101M128 151v90" stroke="#6faea2" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <use xlink:href="#plane" y="160" opacity=".68"/>
+  <use xlink:href="#plane" y="129" opacity=".93"/>
+  <use xlink:href="#sheet" y="98"/>
+  <use xlink:href="#grid" y="98" color="#c9eee3"/>
+  <g transform="matrix(.9 .45 -.9 .45 128 44)">
+    <use xlink:href="#cell" color="#81cbb8" x="24"/>
+    <use xlink:href="#cell" color="#8ccfbe" x="96" y="48"/>
+    <use xlink:href="#cell" color="#a3decf" x="72" y="96"/>
+    <use xlink:href="#cell" color="#5eb9a6" x="48" y="96"/>
+    <use xlink:href="#cell" color="#a7e1d3" y="48"/>
+    <use xlink:href="#cell" color="#56b49e" y="72"/>
+    <use xlink:href="#cell" color="#4cae97" x="72" y="24"/>
+    <g id="patch" opacity=".85">
+      <use xlink:href="#cell" color="#289d87" x="24" y="48"/>
+      <use xlink:href="#cell" color="#56b8a7" x="48" y="24"/>
+      <use xlink:href="#cell" color="#168a76" x="72" y="48"/>
+      <use xlink:href="#cell" color="#118471" x="48" y="72"/>
+    </g>
+    <use xlink:href="#cell" color="#066858" x="48" y="48"/>
+  </g>
+  <g transform="translate(128 98)">
+    <g id="insert" stroke="#ba7b11" stroke-width="1.3">
+      <path d="M-19-19 0-9.5V9.5L-19 0Z" fill="#ffcc60"/>
+      <path d="M19-19 0-9.5V9.5L19 0Z" fill="#eda72d"/>
+      <path d="M0-28.5 19-19 0-9.5-19-19Z" fill="#ffe49d"/>
+      <path d="M-17-19 0-10.5 17-19" stroke="#fff0ba"/>
+    </g>
+  </g>
+</svg>

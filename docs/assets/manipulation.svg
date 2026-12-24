@@ -1,0 +1,101 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 268" fill="none" stroke="#32786e" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <title>Robot grasping the highlighted block</title>
+  <defs>
+    <linearGradient id="base">
+      <stop stop-color="#abe0d2"/><stop offset=".32" stop-color="#effbf7"/><stop offset=".68" stop-color="#d8f3ea"/><stop offset="1" stop-color="#71baa9"/>
+    </linearGradient>
+    <linearGradient id="enamel" x2="0" y2="1">
+      <stop stop-color="#f9fffc"/><stop offset=".44" stop-color="#e0f7ef"/><stop offset="1" stop-color="#8ccfc0"/>
+    </linearGradient>
+    <linearGradient id="pad" x2=".2" y2="1">
+      <stop stop-color="#def3ee"/><stop offset="1" stop-color="#fafffc"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 10 20 0 40 10 20 20Z" stroke="#b9ded3" stroke-width=".85"/>
+    </pattern>
+    <g id="joint">
+      <circle r="21" fill="url(#enamel)"/>
+      <circle cx="-2" cy="-1" r="15" fill="#338e80"/>
+      <circle cx="-2" cy="-1" r="11.5" fill="#effaf6"/>
+      <circle cx="-2" cy="-1" r="5.5" fill="#91d3c3" stroke="#4c9485"/>
+      <path d="M-4-2h4" stroke="white"/>
+    </g>
+    <g id="jaw">
+      <path fill="#82c4b7" d="M-24 31h11v8l-6 6v17h-6l-3-5V42l4-4Z"/>
+      <path d="M-19 51h-4v11h4Z" fill="#276d63"/>
+    </g>
+  </defs>
+  <!-- Local rotations keep both links rigid and the gripper vertical. -->
+  <style>
+    :root:target * {animation:none!important}
+    @media (prefers-reduced-motion:no-preference) {
+      #shoulder, #elbow, #hand, #left, #right, #shade {animation:lift 3.8s cubic-bezier(.42,0,.18,1) both}
+      #shoulder {--start:-81.864deg;--end:-71.613deg}
+      #elbow {--start:46.509deg;--end:58.408deg}
+      #hand {--start:35.355deg;--end:13.205deg}
+      #left {--open:-9px;animation-name:grip}
+      #right {--open:9px;animation-name:grip}
+      #shade {animation-name:shadow}
+      @keyframes grip {0%,26%{transform:translateX(var(--open))} 44%,100%{transform:translateX(0)}}
+      @keyframes lift {0%,47%{transform:rotate(var(--start))} 96%,100%{transform:rotate(var(--end))}}
+      @keyframes shadow {0%,47%{opacity:.44} 96%,100%{opacity:.13}}
+    }
+  </style>
+  <path d="m8 201 139-69 100 50-139 69Z" fill="#bedad4" opacity=".36" stroke="none"/>
+  <g stroke-width="1.35" stroke="#82bdae">
+    <path d="M12 191v6l96 48 134-67v-6" fill="#a6d8cc"/>
+    <path d="M12 191l134-67 96 48-134 67Z" fill="url(#pad)"/>
+    <path d="M12 191l134-67 96 48-134 67Z" fill="url(#grid)"/>
+    <path d="M108 239v6"/>
+  </g>
+  <path d="m46 196 30-15 30 15-30 15Z" stroke="#519b8b" stroke-dasharray="4 5" stroke-width="1.4"/>
+  <path id="shade" d="m57 196 19-9.5 19 9.5-19 9.5Z" fill="#175647" stroke="none" opacity=".13"/>
+  <path d="M76 174v14" stroke="#82bdae" stroke-dasharray="2 5"/>
+  <ellipse cx="167" cy="183" rx="45" ry="15" fill="#81baa9" stroke="none" opacity=".28"/>
+  <path d="M128 173v9c0 17 76 17 76 0v-9" fill="#418e80"/>
+  <ellipse cx="166" cy="173" rx="38" ry="13" fill="#d2eee6"/>
+  <path d="M142 146l-6 26c0 15 60 15 60 0l-6-26" fill="url(#base)"/>
+  <ellipse cx="166" cy="146" rx="24" ry="9" fill="#97cfc3"/>
+  <path d="M147 164v-18q18-8 38 0v18" fill="#368877"/>
+  <g transform="translate(166 169)">
+    <g id="shoulder" transform="rotate(-71.613)">
+      <path d="M0-23 103-17Q119-17 119 0T103 17L0 23Z" fill="url(#enamel)"/>
+      <path d="M26-17 89-13" stroke="white" stroke-width="3"/>
+      <path d="M29 12 92 10" stroke="#6bb8a6" stroke-width="3"/>
+      <rect x="46" y="-5" width="28" height="7" rx="3.5" fill="#539e90" stroke="none"/>
+      <rect x="49" y="-3.5" width="11" height="4" rx="2" fill="#d5fae8" stroke="none"/>
+      <path d="M85-17v34" stroke="#85beaf"/>
+      <g transform="translate(119 0)">
+        <g id="elbow" transform="rotate(58.408)">
+          <path d="M0-20-111-15Q-131-15-131 0t20 15L0 20Z" fill="url(#enamel)"/>
+          <path d="M-108-11-25-15" stroke="white" stroke-width="3"/>
+          <path d="M-110 10-27 13" stroke="#78bdac" stroke-width="2.7"/>
+          <path d="M-96-15v30M-90-16v32" stroke="#81baad" stroke-width="1.4"/>
+          <path d="m-59-10-5 6h7l5-6Z" stroke="none" fill="#3b9282"/>
+          <path d="m-49-10-5 6h7l5-6Z" stroke="none" fill="#3b9282"/>
+          <g transform="translate(-131 0)">
+            <g id="hand" transform="rotate(13.205)">
+              <path d="M-13 2v22q13 7 26 0V2" fill="#448b7f"/>
+              <path d="M-18 12v12c0 9 36 9 36 0V12" fill="url(#base)"/>
+              <path d="M-17 14q17 7 34 0" stroke="#6fae9f"/>
+              <g transform="translate(0 61)" stroke="#b67713" stroke-width="1.4">
+                <path d="M-19-9.5 0 0V19L-19 9.5Z" fill="#ffcb60"/>
+                <path d="M19-9.5 0 0V19L19 9.5Z" fill="#efa62d"/>
+                <path d="M0-19 19-9.5 0 0-19-9.5Z" fill="#ffe49d"/>
+                <path d="M-17-9.5 0-1 17-9.5" stroke="#fff0ba"/>
+              </g>
+              <g id="left"><use href="#jaw"/></g>
+              <g id="right"><use href="#jaw" transform="scale(-1 1)"/></g>
+              <path d="M-34 26h68v9l-5 4h-58l-5-4Z" fill="url(#enamel)"/>
+              <path d="M-29 32h14m30 0h14" stroke-width="3" stroke="#599f91"/>
+              <circle cy="32.5" r="3.5" fill="#ffc250" stroke="#c59134" stroke-width="1"/>
+              <use href="#joint" transform="scale(.81)"/>
+            </g>
+          </g>
+        </g>
+        <use href="#joint"/>
+      </g>
+    </g>
+    <use href="#joint" transform="scale(1.08)"/>
+  </g>
+</svg>

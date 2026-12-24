@@ -16,52 +16,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')showMenu(false)});
 document.addEventListener('click',e=>{if(!menu.contains(e.target))showMenu(false)});
 const nav=$$('#links a');
 function highlight(){
-  const current=nav.filter(item=>$(item.hash).getBoundingClientRect().top<130).pop();
+  const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+  const current=atEnd?nav.at(-1):nav.filter(item=>$(item.hash).getBoundingClientRect().top<130).pop();
   nav.forEach(a=>a===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
 }
 window.addEventListener('scroll',highlight,{passive:true});
-
-// Decorative mesh of weights. It is independent of the measurements below.
-function drawMesh(phase=0){
-  const canvas=$('#weights'), ctx=canvas.getContext('2d');
-  if(!ctx)return;
-  const w=canvas.clientWidth, h=canvas.clientHeight, ratio=Math.min(2,devicePixelRatio||1);
-  canvas.width=w*ratio;
-  canvas.height=h*ratio;
-  ctx.scale(ratio,ratio);
-  const span=Math.max(45,(w-Math.min(920,w*.72))/2+Math.min(180,w*.12));
-  for(let side=0;side<2;side++){
-    for(let i=-3;i<span/6+5;i++){
-      for(let j=-17;j<=17;j++){
-        const v=j/17;
-        const t=i*6/span;
-        const a=(side ? 1.1-t : t)*Math.PI*1.43+phase;
-        const seed=Math.sin(242.7*i+11.3*j+43*side)*9562.271;
-        const n=seed-Math.floor(seed);
-        const offset=i*6+v*24*Math.cos(a)+Math.sign(v)*n*v*v*12;
-        const y=h*(.55+.185*Math.sin(a-1.31))+v*(63+42*Math.cos(a*1.27))+v*v*(n-.5)*47;
-        const alpha=Math.pow(1-Math.min(1,Math.max(0,offset/span)),1.4)*(1-.91*v*v);
-        if(alpha<.015)continue;
-        const strength=(.28+.72*n)*alpha*(w<740?.42:1);
-        const size=(n>.972?5:1.8+2*n)*(1-.48*Math.abs(v));
-        ctx.fillStyle=n>.972?'#edab32':(j<0?'#00897e':'#31ac91');
-        ctx.globalAlpha=Math.min(1,strength*1.27);
-        ctx.fillRect(side?w-offset:offset,y,size,size);
-      }
-    }
-  }
-}
-new ResizeObserver(()=>drawMesh()).observe($('.hero'));
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  // A single settling motion, independent of the recorded trials.
-  const start=performance.now();
-  function settle(now){
-    const progress=Math.min(1,(now-start)/3100);
-    drawMesh(-.48*(1-progress)**3);
-    if(progress<1)requestAnimationFrame(settle);
-  }
-  requestAnimationFrame(settle);
-}
+window.addEventListener('resize',highlight);
 
 // The paired trajectories share their first frame. Terminal steps differ by policy.
 const runs={blur:{base:400,edit:123},clean:{base:122,edit:121}};
@@ -104,6 +64,7 @@ function drawDemo(value){
     legend.textContent=t==='final'?'Final':t===0?'Start':'Step '+t;
     film.append(legend);
   });
+  $('#camera-input').src='assets/views/start-'+mode+'.png';
   $('#demo-note').textContent=mode==='blur'?'Both policies receive blurred images. The snapshots show the clear simulator view.':'Both policies succeed with clean images, including the policy edited for blur.';
 }
 function renderFrame(){
