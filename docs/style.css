@@ -50,6 +50,8 @@ h1 b{color:var(--accent);font-weight:inherit}
 .authors,.affiliation,.resources{justify-content:center;flex-wrap:wrap}
 .authors{font-size:clamp(18px,1.65vw,22px);font-weight:630;color:var(--ink);column-gap:24px;line-height:1.4;letter-spacing:-.015em}
 .authors span,.affiliation span{white-space:nowrap}
+.authors a{text-decoration:underline 1px #80afa5;text-underline-offset:.18em}
+.authors a:is(:hover,:focus-visible){text-decoration-color:currentColor}
 .authors sup{color:var(--accent);font-size:.67em;margin-left:2px}
 .affiliation{gap:11px;margin-top:8px;font-size:17px}
 .affiliation a{font-weight:650;gap:7px}
