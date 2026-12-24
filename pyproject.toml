@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wsp4vla"
+version = "0.1.0"
+readme = "README.md"
+description = "Joint and task-specific edits of VLA visual projections"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.3", "numpy>=1.26", "safetensors>=0.4"]
+
+[project.optional-dependencies]
+vision = ["opencv-python-headless>=4.9"]
+robot = ["lerobot[smolvla,libero,xvla]==0.7.1", "hf-libero==0.1.6", "mujoco==3.3.7", "Wand>=0.6", "scikit-image>=0.22", "matplotlib>=3.8"]
+metaworld = ["lerobot[smolvla,dataset,scipy-dep]==0.7.1", "metaworld==3.1.2", "mujoco==3.3.0"]
+test = ["pytest>=8", "opencv-python-headless>=4.9"]
+
+[tool.setuptools]
+packages = ["wsp4vla"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

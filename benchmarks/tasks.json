@@ -1,0 +1,1538 @@
+{
+  "rotation": [
+    {
+      "task": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "suite": "libero_10",
+      "id": 876,
+      "calibration": [
+        9,
+        37
+      ],
+      "test": [
+        31,
+        10,
+        28,
+        32,
+        44,
+        39,
+        14,
+        34,
+        38,
+        25
+      ],
+      "fresh": [
+        30,
+        36,
+        24
+      ],
+      "transfer_to": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+    },
+    {
+      "task": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+      "suite": "libero_10",
+      "id": 1018,
+      "calibration": [
+        47,
+        24
+      ],
+      "test": [
+        46,
+        40,
+        22,
+        25,
+        16,
+        37,
+        41,
+        15,
+        32,
+        49
+      ],
+      "fresh": [
+        45,
+        35,
+        11
+      ],
+      "transfer_to": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+    },
+    {
+      "task": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+      "suite": "libero_10",
+      "id": 781,
+      "calibration": [
+        14,
+        42
+      ],
+      "test": [
+        17,
+        22,
+        21,
+        37,
+        47,
+        10,
+        29,
+        39,
+        40,
+        23
+      ],
+      "fresh": [
+        25,
+        44,
+        16
+      ],
+      "transfer_to": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+    },
+    {
+      "task": "put_the_cream_cheese_in_the_bowl",
+      "suite": "libero_goal",
+      "id": 930,
+      "calibration": [
+        38,
+        9
+      ],
+      "test": [
+        33,
+        43,
+        22,
+        14,
+        28,
+        29,
+        47,
+        8,
+        26,
+        10
+      ],
+      "fresh": [
+        34,
+        25,
+        39
+      ],
+      "transfer_to": "put_the_bowl_on_the_stove"
+    },
+    {
+      "task": "put_the_bowl_on_the_stove",
+      "suite": "libero_goal",
+      "id": 711,
+      "calibration": [
+        44,
+        37
+      ],
+      "test": [
+        19,
+        41,
+        22,
+        31,
+        33,
+        26,
+        24,
+        43,
+        16,
+        23
+      ],
+      "fresh": [
+        42,
+        27,
+        14
+      ],
+      "transfer_to": "turn_on_the_stove"
+    },
+    {
+      "task": "turn_on_the_stove",
+      "suite": "libero_goal",
+      "id": 979,
+      "calibration": [
+        18,
+        26
+      ],
+      "test": [
+        34,
+        21,
+        11,
+        35,
+        20,
+        36,
+        12,
+        42,
+        46,
+        16
+      ],
+      "fresh": [
+        43,
+        28,
+        49
+      ],
+      "transfer_to": "put_the_cream_cheese_in_the_bowl"
+    },
+    {
+      "task": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+      "suite": "libero_object",
+      "id": 667,
+      "calibration": [
+        41,
+        17
+      ],
+      "test": [
+        19,
+        46,
+        18,
+        48,
+        16,
+        37,
+        29,
+        34,
+        15,
+        35
+      ],
+      "fresh": [
+        40,
+        21,
+        23
+      ],
+      "transfer_to": "pick_up_the_salad_dressing_and_place_it_in_the_basket"
+    },
+    {
+      "task": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+      "suite": "libero_object",
+      "id": 687,
+      "calibration": [
+        32,
+        41
+      ],
+      "test": [
+        25,
+        8,
+        13,
+        49,
+        28,
+        37,
+        29,
+        48,
+        27,
+        21
+      ],
+      "fresh": [
+        19,
+        31,
+        47
+      ],
+      "transfer_to": "pick_up_the_ketchup_and_place_it_in_the_basket"
+    },
+    {
+      "task": "pick_up_the_ketchup_and_place_it_in_the_basket",
+      "suite": "libero_object",
+      "id": 781,
+      "calibration": [
+        10,
+        24
+      ],
+      "test": [
+        22,
+        16,
+        19,
+        43,
+        32,
+        30,
+        8,
+        20,
+        25,
+        39
+      ],
+      "fresh": [
+        18,
+        21,
+        37
+      ],
+      "transfer_to": "pick_up_the_cream_cheese_and_place_it_in_the_basket"
+    },
+    {
+      "task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "suite": "libero_spatial",
+      "id": 829,
+      "calibration": [
+        28,
+        24
+      ],
+      "test": [
+        31,
+        46,
+        9,
+        35,
+        37,
+        8,
+        11,
+        47,
+        38,
+        26
+      ],
+      "fresh": [
+        42,
+        49,
+        10
+      ],
+      "transfer_to": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+      "suite": "libero_spatial",
+      "id": 947,
+      "calibration": [
+        21,
+        36
+      ],
+      "test": [
+        9,
+        38,
+        12,
+        37,
+        43,
+        19,
+        42,
+        13,
+        35,
+        15
+      ],
+      "fresh": [
+        8,
+        26,
+        31
+      ],
+      "transfer_to": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+      "suite": "libero_spatial",
+      "id": 686,
+      "calibration": [
+        12,
+        13
+      ],
+      "test": [
+        11,
+        46,
+        17,
+        24,
+        41,
+        20,
+        34,
+        44,
+        9,
+        25
+      ],
+      "fresh": [
+        43,
+        32,
+        33
+      ],
+      "transfer_to": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+    }
+  ],
+  "development": [
+    {
+      "suite": "libero_goal",
+      "id": 885,
+      "task": "push_the_plate_to_the_front_of_the_stove_view_0_0_155_0_0_initstate_0",
+      "calibration": [
+        0,
+        1
+      ],
+      "twin": 1296
+    },
+    {
+      "suite": "libero_goal",
+      "id": 906,
+      "task": "push_the_plate_to_the_front_of_the_stove_view_288_0_100_0_0_initstate_0",
+      "calibration": [
+        0,
+        1
+      ],
+      "twin": 1296
+    },
+    {
+      "suite": "libero_object",
+      "id": 948,
+      "task": "pick_up_the_milk_and_place_it_in_the_basket_view_316_0_100_0_0_initstate_0",
+      "calibration": [
+        0,
+        1
+      ],
+      "twin": 1262
+    },
+    {
+      "suite": "libero_object",
+      "id": 957,
+      "task": "pick_up_the_milk_and_place_it_in_the_basket_view_320_15_100_0_0_initstate_0",
+      "calibration": [
+        0,
+        1
+      ],
+      "twin": 1262
+    },
+    {
+      "suite": "libero_object",
+      "id": 1002,
+      "task": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket_view_336_15_100_0_0_initstate_0",
+      "calibration": [
+        0,
+        1
+      ],
+      "twin": 1304
+    },
+    {
+      "suite": "libero_object",
+      "id": 1015,
+      "task": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket_view_344_15_100_0_0_initstate_0",
+      "calibration": [
+        0,
+        1
+      ],
+      "twin": 1304
+    }
+  ],
+  "references": [
+    {
+      "suite": "libero_goal",
+      "id": 217,
+      "task": "put_the_wine_bottle_on_the_rack_tb_17",
+      "calibration": [
+        0,
+        1
+      ]
+    },
+    {
+      "suite": "libero_object",
+      "id": 2318,
+      "task": "pick_up_the_butter_and_place_it_in_the_basket_light_17",
+      "calibration": [
+        0,
+        1
+      ]
+    },
+    {
+      "suite": "libero_spatial",
+      "id": 2110,
+      "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_light_1",
+      "calibration": [
+        0,
+        1
+      ]
+    },
+    {
+      "suite": "libero_spatial",
+      "id": 2376,
+      "task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_light_48",
+      "calibration": [
+        0,
+        1
+      ]
+    }
+  ],
+  "libero90_source": [
+    {
+      "task": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+      "suite": "libero_10",
+      "id": 922,
+      "calibration": [
+        16
+      ]
+    },
+    {
+      "task": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+      "suite": "libero_10",
+      "id": 702,
+      "calibration": [
+        17
+      ]
+    },
+    {
+      "task": "open_the_middle_drawer_of_the_cabinet",
+      "suite": "libero_goal",
+      "id": 690,
+      "calibration": [
+        12
+      ]
+    },
+    {
+      "task": "put_the_bowl_on_the_plate",
+      "suite": "libero_goal",
+      "id": 1025,
+      "calibration": [
+        31
+      ]
+    },
+    {
+      "task": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "suite": "libero_object",
+      "id": 734,
+      "calibration": [
+        38
+      ]
+    },
+    {
+      "task": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "suite": "libero_object",
+      "id": 646,
+      "calibration": [
+        34
+      ]
+    },
+    {
+      "task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+      "suite": "libero_spatial",
+      "id": 735,
+      "calibration": [
+        19
+      ]
+    },
+    {
+      "task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+      "suite": "libero_spatial",
+      "id": 914,
+      "calibration": [
+        26
+      ]
+    }
+  ],
+  "libero90_joint": [
+    {
+      "task": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet_and_put_the_black_bowl_on_top_of_it",
+      "suite": "libero_90",
+      "id": 1,
+      "calibration": [
+        42
+      ],
+      "test": [
+        35,
+        21
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE10_put_the_butter_at_the_back_in_the_top_drawer_of_the_cabinet_and_close_it",
+      "suite": "libero_90",
+      "id": 3,
+      "calibration": [
+        12
+      ],
+      "test": [
+        8,
+        33
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE10_put_the_butter_at_the_front_in_the_top_drawer_of_the_cabinet_and_close_it",
+      "suite": "libero_90",
+      "id": 4,
+      "calibration": [
+        30
+      ],
+      "test": [
+        21,
+        13
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet",
+      "suite": "libero_90",
+      "id": 7,
+      "calibration": [
+        12
+      ],
+      "test": [
+        33,
+        48
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE1_put_the_black_bowl_on_the_plate",
+      "suite": "libero_90",
+      "id": 9,
+      "calibration": [
+        36
+      ],
+      "test": [
+        39,
+        16
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+      "suite": "libero_90",
+      "id": 12,
+      "calibration": [
+        13
+      ],
+      "test": [
+        19,
+        26
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE2_put_the_black_bowl_at_the_front_on_the_plate",
+      "suite": "libero_90",
+      "id": 13,
+      "calibration": [
+        47
+      ],
+      "test": [
+        33,
+        10
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE2_put_the_middle_black_bowl_on_top_of_the_cabinet",
+      "suite": "libero_90",
+      "id": 15,
+      "calibration": [
+        8
+      ],
+      "test": [
+        49,
+        34
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+      "suite": "libero_90",
+      "id": 17,
+      "calibration": [
+        21
+      ],
+      "test": [
+        48,
+        47
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE3_turn_on_the_stove",
+      "suite": "libero_90",
+      "id": 20,
+      "calibration": [
+        9
+      ],
+      "test": [
+        14,
+        21
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet_and_open_the_top_drawer",
+      "suite": "libero_90",
+      "id": 23,
+      "calibration": [
+        24
+      ],
+      "test": [
+        20,
+        9
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE4_put_the_black_bowl_on_top_of_the_cabinet",
+      "suite": "libero_90",
+      "id": 25,
+      "calibration": [
+        29
+      ],
+      "test": [
+        26,
+        48
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+      "suite": "libero_90",
+      "id": 28,
+      "calibration": [
+        13
+      ],
+      "test": [
+        15,
+        25
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE5_put_the_black_bowl_in_the_top_drawer_of_the_cabinet",
+      "suite": "libero_90",
+      "id": 29,
+      "calibration": [
+        25
+      ],
+      "test": [
+        48,
+        42
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE5_put_the_black_bowl_on_top_of_the_cabinet",
+      "suite": "libero_90",
+      "id": 31,
+      "calibration": [
+        35
+      ],
+      "test": [
+        44,
+        20
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE9_put_the_frying_pan_on_top_of_the_cabinet",
+      "suite": "libero_90",
+      "id": 41,
+      "calibration": [
+        36
+      ],
+      "test": [
+        16,
+        46
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE9_put_the_white_bowl_on_top_of_the_cabinet",
+      "suite": "libero_90",
+      "id": 43,
+      "calibration": [
+        23
+      ],
+      "test": [
+        30,
+        40
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE9_turn_on_the_stove",
+      "suite": "libero_90",
+      "id": 44,
+      "calibration": [
+        49
+      ],
+      "test": [
+        37,
+        30
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE9_turn_on_the_stove_and_put_the_frying_pan_on_it",
+      "suite": "libero_90",
+      "id": 45,
+      "calibration": [
+        33
+      ],
+      "test": [
+        11,
+        37
+      ]
+    },
+    {
+      "task": "LIVING_ROOM_SCENE1_pick_up_the_tomato_sauce_and_put_it_in_the_basket",
+      "suite": "libero_90",
+      "id": 49,
+      "calibration": [
+        15
+      ],
+      "test": [
+        14,
+        11
+      ]
+    },
+    {
+      "task": "LIVING_ROOM_SCENE2_pick_up_the_alphabet_soup_and_put_it_in_the_basket",
+      "suite": "libero_90",
+      "id": 50,
+      "calibration": [
+        25
+      ],
+      "test": [
+        9,
+        36
+      ]
+    },
+    {
+      "task": "LIVING_ROOM_SCENE3_pick_up_the_cream_cheese_and_put_it_in_the_tray",
+      "suite": "libero_90",
+      "id": 57,
+      "calibration": [
+        21
+      ],
+      "test": [
+        36,
+        19
+      ]
+    },
+    {
+      "task": "LIVING_ROOM_SCENE3_pick_up_the_tomato_sauce_and_put_it_in_the_tray",
+      "suite": "libero_90",
+      "id": 59,
+      "calibration": [
+        41
+      ],
+      "test": [
+        34,
+        17
+      ]
+    },
+    {
+      "task": "LIVING_ROOM_SCENE4_pick_up_the_black_bowl_on_the_left_and_put_it_in_the_tray",
+      "suite": "libero_90",
+      "id": 60,
+      "calibration": [
+        38
+      ],
+      "test": [
+        17,
+        30
+      ]
+    },
+    {
+      "task": "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+      "suite": "libero_90",
+      "id": 64,
+      "calibration": [
+        43
+      ],
+      "test": [
+        11,
+        14
+      ]
+    },
+    {
+      "task": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate",
+      "suite": "libero_90",
+      "id": 70,
+      "calibration": [
+        32
+      ],
+      "test": [
+        9,
+        39
+      ]
+    },
+    {
+      "task": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "id": 73,
+      "calibration": [
+        48
+      ],
+      "test": [
+        15,
+        38
+      ]
+    },
+    {
+      "task": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "id": 75,
+      "calibration": [
+        43
+      ],
+      "test": [
+        16,
+        28
+      ]
+    },
+    {
+      "task": "STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "id": 79,
+      "calibration": [
+        35
+      ],
+      "test": [
+        9,
+        20
+      ]
+    },
+    {
+      "task": "STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "id": 80,
+      "calibration": [
+        26
+      ],
+      "test": [
+        38,
+        39
+      ]
+    },
+    {
+      "task": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "id": 81,
+      "calibration": [
+        41
+      ],
+      "test": [
+        17,
+        24
+      ]
+    },
+    {
+      "task": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "id": 82,
+      "calibration": [
+        20
+      ],
+      "test": [
+        39,
+        29
+      ]
+    }
+  ],
+  "libero90_test": [
+    {
+      "task": "KITCHEN_SCENE4_put_the_wine_bottle_on_the_wine_rack",
+      "suite": "libero_90",
+      "id": 27,
+      "test": [
+        8,
+        21
+      ]
+    },
+    {
+      "task": "LIVING_ROOM_SCENE5_put_the_red_mug_on_the_left_plate",
+      "suite": "libero_90",
+      "id": 65,
+      "test": [
+        13,
+        20
+      ]
+    },
+    {
+      "task": "LIVING_ROOM_SCENE6_put_the_red_mug_on_the_plate",
+      "suite": "libero_90",
+      "id": 71,
+      "test": [
+        34,
+        17
+      ]
+    },
+    {
+      "task": "LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray",
+      "suite": "libero_90",
+      "id": 55,
+      "test": [
+        48,
+        17
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE7_put_the_white_bowl_to_the_right_of_the_plate",
+      "suite": "libero_90",
+      "id": 37,
+      "test": [
+        15,
+        33
+      ]
+    },
+    {
+      "task": "STUDY_SCENE4_pick_up_the_book_on_the_left_and_place_it_on_top_of_the_shelf",
+      "suite": "libero_90",
+      "id": 87,
+      "test": [
+        13,
+        10
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove",
+      "suite": "libero_90",
+      "id": 38,
+      "test": [
+        41,
+        45
+      ]
+    },
+    {
+      "task": "LIVING_ROOM_SCENE1_pick_up_the_ketchup_and_put_it_in_the_basket",
+      "suite": "libero_90",
+      "id": 48,
+      "test": [
+        16,
+        26
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug",
+      "suite": "libero_90",
+      "id": 34,
+      "test": [
+        48,
+        26
+      ]
+    },
+    {
+      "task": "LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+      "suite": "libero_90",
+      "id": 63,
+      "test": [
+        24,
+        23
+      ]
+    },
+    {
+      "task": "LIVING_ROOM_SCENE2_pick_up_the_butter_and_put_it_in_the_basket",
+      "suite": "libero_90",
+      "id": 51,
+      "test": [
+        34,
+        37
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE3_put_the_frying_pan_on_the_stove",
+      "suite": "libero_90",
+      "id": 18,
+      "test": [
+        36,
+        25
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet",
+      "suite": "libero_90",
+      "id": 6,
+      "test": [
+        47,
+        25
+      ]
+    },
+    {
+      "task": "STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "id": 77,
+      "test": [
+        26,
+        9
+      ]
+    },
+    {
+      "task": "KITCHEN_SCENE10_put_the_chocolate_pudding_in_the_top_drawer_of_the_cabinet_and_close_it",
+      "suite": "libero_90",
+      "id": 5,
+      "test": [
+        24,
+        22
+      ]
+    },
+    {
+      "task": "STUDY_SCENE3_pick_up_the_white_mug_and_place_it_to_the_right_of_the_caddy",
+      "suite": "libero_90",
+      "id": 85,
+      "test": [
+        16,
+        29
+      ]
+    }
+  ],
+  "metaworld_source": [
+    {
+      "task": "assembly-v3",
+      "suite": "metaworld",
+      "id": 0,
+      "calibration": [
+        601
+      ]
+    },
+    {
+      "task": "basketball-v3",
+      "suite": "metaworld",
+      "id": 1,
+      "calibration": [
+        601
+      ]
+    },
+    {
+      "task": "bin-picking-v3",
+      "suite": "metaworld",
+      "id": 2,
+      "calibration": [
+        601
+      ]
+    },
+    {
+      "task": "box-close-v3",
+      "suite": "metaworld",
+      "id": 3,
+      "calibration": [
+        601
+      ]
+    },
+    {
+      "task": "hammer-v3",
+      "suite": "metaworld",
+      "id": 21,
+      "calibration": [
+        601
+      ]
+    },
+    {
+      "task": "hand-insert-v3",
+      "suite": "metaworld",
+      "id": 22,
+      "calibration": [
+        601
+      ]
+    },
+    {
+      "task": "peg-insert-side-v3",
+      "suite": "metaworld",
+      "id": 28,
+      "calibration": [
+        601
+      ]
+    },
+    {
+      "task": "pick-out-of-hole-v3",
+      "suite": "metaworld",
+      "id": 30,
+      "calibration": [
+        601
+      ]
+    }
+  ],
+  "metaworld_joint": [
+    {
+      "task": "button-press-topdown-wall-v3",
+      "suite": "metaworld",
+      "id": 5,
+      "calibration": [
+        601
+      ],
+      "test": [
+        641,
+        647,
+        653
+      ]
+    },
+    {
+      "task": "button-press-wall-v3",
+      "suite": "metaworld",
+      "id": 7,
+      "calibration": [
+        601
+      ],
+      "test": [
+        641,
+        647,
+        653
+      ]
+    },
+    {
+      "task": "coffee-pull-v3",
+      "suite": "metaworld",
+      "id": 9,
+      "calibration": [
+        601
+      ],
+      "test": [
+        641,
+        647,
+        653
+      ]
+    },
+    {
+      "task": "coffee-push-v3",
+      "suite": "metaworld",
+      "id": 10,
+      "calibration": [
+        601
+      ],
+      "test": [
+        641,
+        647,
+        653
+      ]
+    },
+    {
+      "task": "door-close-v3",
+      "suite": "metaworld",
+      "id": 13,
+      "calibration": [
+        601
+      ],
+      "test": [
+        641,
+        647,
+        653
+      ]
+    },
+    {
+      "task": "door-lock-v3",
+      "suite": "metaworld",
+      "id": 14,
+      "calibration": [
+        601
+      ],
+      "test": [
+        641,
+        647,
+        653
+      ]
+    },
+    {
+      "task": "door-unlock-v3",
+      "suite": "metaworld",
+      "id": 16,
+      "calibration": [
+        601
+      ],
+      "test": [
+        641,
+        647,
+        653
+      ]
+    },
+    {
+      "task": "faucet-open-v3",
+      "suite": "metaworld",
+      "id": 20,
+      "calibration": [
+        601
+      ],
+      "test": [
+        641,
+        647,
+        653
+      ]
+    },
+    {
+      "task": "handle-press-side-v3",
+      "suite": "metaworld",
+      "id": 23,
+      "calibration": [
+        601
+      ],
+      "test": [
+        641,
+        647,
+        653
+      ]
+    },
+    {
+      "task": "handle-pull-side-v3",
+      "suite": "metaworld",
+      "id": 25,
+      "calibration": [
+        601
+      ],
+      "test": [
+        641,
+        647,
+        653
+      ]
+    },
+    {
+      "task": "handle-pull-v3",
+      "suite": "metaworld",
+      "id": 26,
+      "calibration": [
+        601
+      ],
+      "test": [
+        641,
+        647,
+        653
+      ]
+    },
+    {
+      "task": "plate-slide-back-side-v3",
+      "suite": "metaworld",
+      "id": 33,
+      "calibration": [
+        601
+      ],
+      "test": [
+        641,
+        647,
+        653
+      ]
+    },
+    {
+      "task": "plate-slide-back-v3",
+      "suite": "metaworld",
+      "id": 34,
+      "calibration": [
+        601
+      ],
+      "test": [
+        641,
+        647,
+        653
+      ]
+    },
+    {
+      "task": "plate-slide-side-v3",
+      "suite": "metaworld",
+      "id": 35,
+      "calibration": [
+        601
+      ],
+      "test": [
+        641,
+        647,
+        653
+      ]
+    },
+    {
+      "task": "push-back-v3",
+      "suite": "metaworld",
+      "id": 37,
+      "calibration": [
+        601
+      ],
+      "test": [
+        641,
+        647,
+        653
+      ]
+    },
+    {
+      "task": "push-wall-v3",
+      "suite": "metaworld",
+      "id": 39,
+      "calibration": [
+        601
+      ],
+      "test": [
+        641,
+        647,
+        653
+      ]
+    }
+  ],
+  "metaworld_test": [
+    {
+      "task": "button-press-topdown-v3",
+      "suite": "metaworld",
+      "id": 4,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "button-press-v3",
+      "suite": "metaworld",
+      "id": 6,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "coffee-button-v3",
+      "suite": "metaworld",
+      "id": 8,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "dial-turn-v3",
+      "suite": "metaworld",
+      "id": 11,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "disassemble-v3",
+      "suite": "metaworld",
+      "id": 12,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "door-open-v3",
+      "suite": "metaworld",
+      "id": 15,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "drawer-close-v3",
+      "suite": "metaworld",
+      "id": 17,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "drawer-open-v3",
+      "suite": "metaworld",
+      "id": 18,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "faucet-close-v3",
+      "suite": "metaworld",
+      "id": 19,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "handle-press-v3",
+      "suite": "metaworld",
+      "id": 24,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "lever-pull-v3",
+      "suite": "metaworld",
+      "id": 27,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "peg-unplug-side-v3",
+      "suite": "metaworld",
+      "id": 29,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "pick-place-v3",
+      "suite": "metaworld",
+      "id": 31,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "pick-place-wall-v3",
+      "suite": "metaworld",
+      "id": 32,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "plate-slide-v3",
+      "suite": "metaworld",
+      "id": 36,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "push-v3",
+      "suite": "metaworld",
+      "id": 38,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "reach-v3",
+      "suite": "metaworld",
+      "id": 40,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "reach-wall-v3",
+      "suite": "metaworld",
+      "id": 41,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "shelf-place-v3",
+      "suite": "metaworld",
+      "id": 42,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "soccer-v3",
+      "suite": "metaworld",
+      "id": 43,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "stick-pull-v3",
+      "suite": "metaworld",
+      "id": 44,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "stick-push-v3",
+      "suite": "metaworld",
+      "id": 45,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "sweep-into-v3",
+      "suite": "metaworld",
+      "id": 46,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "sweep-v3",
+      "suite": "metaworld",
+      "id": 47,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "window-close-v3",
+      "suite": "metaworld",
+      "id": 48,
+      "test": [
+        911,
+        919
+      ]
+    },
+    {
+      "task": "window-open-v3",
+      "suite": "metaworld",
+      "id": 49,
+      "test": [
+        911,
+        919
+      ]
+    }
+  ]
+}
