@@ -316,6 +316,10 @@ dialog h2{font-size:26px}
   dialog h2{font-size:22px}
   .player-controls{gap:8px}
 }
+@media(max-width:540px){
+ .resources{display:grid;grid-template-columns:repeat(2,minmax(0,148px))}
+ .resources .btn{justify-content:center}
+}
 @media(max-width:395px){
  .btn{padding:8px 10px;font-size:13px}
  .resources{gap:5px}
